@@ -1,0 +1,25 @@
+cluster:
+  allowSchedulingOnControlPlanes: true
+machine:
+  network: 
+    interfaces:
+      - interface: ens16 # (*) Alternative: eth0 
+        addresses:
+        - 192.168.1.190/24 # (*) Change IP CIDR here (IP address and netmask)
+        routes:
+        - network: 0.0.0.0/0
+          gateway: 192.168.1.1 # (*) Change default gateway here
+        dhcp: false
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+    - address: 192.168.1.115
+hostDNS:
+    enabled: true
+    forwardKubeDNSToHost: true
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: talos-proxmox
+auto: off

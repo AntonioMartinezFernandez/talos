@@ -1,0 +1,31 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: web-gateway
+  namespace: demo
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  gatewayClassName: cilium
+  infrastructure:
+    annotations:
+      lbipam.cilium.io/ips: "192.168.1.200"
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: amf-cluster.duckdns.org
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: amf-cluster.duckdns.org
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: amf-cluster-duckdns-tls # secret cert-manager will create
+      allowedRoutes:
+        namespaces:
+          from: Same
