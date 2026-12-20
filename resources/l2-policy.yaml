@@ -1,0 +1,15 @@
+# L2 (ARP) announcement of LB IPs on the real uplinks
+
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: lb-l2
+spec:
+  loadBalancerIPs: true
+  interfaces:
+    - ^ens16$
+    - ^end0$
+
+  # optional:
+  # interfaces: ["^eth[0-9]+", "^ens.*", "^enp.*", "^end.*"]
+  # nodeSelector to exclude/control where announced

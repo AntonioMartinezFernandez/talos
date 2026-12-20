@@ -1,0 +1,50 @@
+# Static IP. Interfaces stay in the v1alpha1 block.
+machine:
+  network:
+    interfaces:
+      - interface: eth0
+        addresses:
+          - 192.168.1.190/24
+        routes:
+          - network: 0.0.0.0/0
+            gateway: 192.168.1.1
+        dhcp: false
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: talos-proxmox
+auto: 'off'
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 192.168.1.115
+---
+# Wipe the VM disk on install (the Talos default for unattended installs).
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  wipe: true
+  diskSelector:
+      match: disk.dev_path == "/dev/sda"
+---
+# Single node: allow workloads on the control plane, and keep the node
+# eligible for load balancer traffic.
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
+labels:
+  node.kubernetes.io/exclude-from-external-load-balancers:
+    $patch: delete
+---
+# Cilium replaces Flannel...
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+# ...and kube-proxy (required for Cilium's Gateway API support).
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false
