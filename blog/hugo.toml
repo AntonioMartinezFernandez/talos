@@ -1,0 +1,3 @@
+baseURL = 'https://amf-cluster.duckdns.org/'
+locale = 'en-us'
+title = 'AMF'
