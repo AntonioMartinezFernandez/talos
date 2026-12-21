@@ -9,6 +9,7 @@ spec:
   interfaces:
     - ^ens16$
     - ^end0$
+    - ^enp42s0$
 
   # optional:
   # interfaces: ["^eth[0-9]+", "^ens.*", "^enp.*", "^end.*"]

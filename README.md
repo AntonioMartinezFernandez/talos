@@ -167,7 +167,8 @@ talosctl \
 1. Find the IP address of the Talos node (console output or check your router's DHCP leases)
 1. Get the disk identifier for the Raspbberry Pi (usually `/dev/mmcblk0`) and the network interface name (usually `end0`):
    ```bash
-   talosctl apply-config --insecure --mode=interactive --nodes <raspberry-pi-ip>
+   talosctl get disks --insecure --nodes <raspberry-pi-ip>
+   talosctl get links --insecure --nodes <raspberry-pi-ip>
    ```
 1. In the `output_config/worker.yaml` file, update the fields:
 
